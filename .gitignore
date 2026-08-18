@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.py[cod]
+.detective.db
+.pytest_cache/
+.DS_Store
+.idea/
+.vscode/

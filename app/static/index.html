@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Download Detective</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+  <div class="brand"><div class="logo">DD</div><div><h1>Download Detective</h1><p>Understand your files before you clean them.</p></div></div>
+  <button id="scanBtn" class="primary">Scan folder</button>
+</header>
+
+<section class="hero">
+  <div>
+    <span class="eyebrow">LOCAL-FIRST FILE INTELLIGENCE</span>
+    <h2>Your Downloads folder,<br><span>finally understandable.</span></h2>
+    <p>Detect duplicates, oversized files and potentially stale clutter. Review every recommendation before anything changes.</p>
+  </div>
+  <div class="folder-box">
+    <label>Folder to inspect</label>
+    <div class="path-row"><input id="root" spellcheck="false"><button id="useDefault">Downloads</button></div>
+    <small>Nothing is uploaded. Analysis happens on this machine.</small>
+  </div>
+</section>
+
+<div id="status" class="status">Ready to scan.</div>
+
+<section class="metrics">
+  <article><span>Files</span><strong id="fileCount">—</strong><small>discovered</small></article>
+  <article><span>Storage</span><strong id="storage">—</strong><small>total size</small></article>
+  <article><span>Duplicates</span><strong id="duplicateCount">—</strong><small>groups</small></article>
+  <article><span>Large files</span><strong id="largeCount">—</strong><small>500 MB+</small></article>
+</section>
+
+<section class="grid">
+  <div class="panel">
+    <div class="panel-head"><div><span class="eyebrow">DUPLICATES</span><h3>Identical files</h3></div><button class="ghost" id="selectDup">Select all</button></div>
+    <div id="duplicates" class="list empty">Run a scan to see duplicate groups.</div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><div><span class="eyebrow">ATTENTION</span><h3>Potentially stale</h3></div><span id="staleCount" class="pill">—</span></div>
+    <div id="stale" class="list empty">Files untouched for more than 30 days.</div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-head"><div><span class="eyebrow">SPACE</span><h3>Storage by category</h3></div><button class="primary compact" id="reviewBtn">Review selected</button></div>
+  <div id="categories" class="bars empty">Run a scan to see the breakdown.</div>
+</section>
+
+<div id="toast" class="toast"></div>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
